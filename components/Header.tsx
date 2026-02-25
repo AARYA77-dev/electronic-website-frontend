@@ -9,8 +9,8 @@
 // *********************
 
 "use client";
-import { usePathname } from "next/navigation";
-import React, { useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import React, { useEffect, useRef } from "react";
 import HeaderTop from "./HeaderTop";
 import Image from "next/image";
 import SearchInput from "./SearchInput";
@@ -27,12 +27,34 @@ import { useProductStore } from "@/app/_zustand/store";
 // import NotificationElement from "./NotifictionElement";
 
 const Header = () => {
-  const { data: session } = useSession();
+  const { data: session, status: sessionStatus } = useSession();
   const pathname = usePathname();
   const { wishlist, setWishlist, wishQuantity } = useWishlistStore();
   const { setCart, clearCart, calculateTotals } =
     useProductStore();
 
+  const router = useRouter();
+  const wasAuthenticated = useRef(false);
+
+  useEffect(() => {
+    const sessionLogout = async () => {
+      if (sessionStatus === "authenticated") {
+        wasAuthenticated.current = true;
+      }
+      if (sessionStatus === "unauthenticated") {
+        wasAuthenticated.current = false;
+      }
+
+      if ((session?.user === null) && wasAuthenticated.current) {
+      toast.error("Your session has expired. Please login again.");
+       setTimeout(() => {
+         signOut();
+       }, 2000);
+      }
+    }
+
+    sessionLogout();
+  }, [sessionStatus, router]);
   const closeDropdown = () => {
     (document.activeElement as HTMLElement)?.blur();
   };
@@ -229,8 +251,8 @@ const Header = () => {
       {/* Admin Header Logic simplified for brevity, following similar glass patterns */}
       {pathname.startsWith("/admin") && (
         <div className="bg-white/60 backdrop-blur-md border-b border-white/40">
-        <div
-          className="
+          <div
+            className="
           flex
           justify-between
           items-center
@@ -239,54 +261,54 @@ const Header = () => {
           max-w-screen-2xl
           mx-auto
         "
-        >
+          >
 
-          <Link href="/">
-            <Image
-              src="/logo v1.png"
-              width={130}
-              height={130}
-              alt="Singitronic logo"
-              className="w-40 sm:w-48 lg:w-56 h-auto"
-            />
-          </Link>
+            <Link href="/">
+              <Image
+                src="/logo v1.png"
+                width={130}
+                height={130}
+                alt="Singitronic logo"
+                className="w-40 sm:w-48 lg:w-56 h-auto"
+              />
+            </Link>
 
-          <div className="flex items-center gap-5">
+            <div className="flex items-center gap-5">
 
-            <div className="dropdown dropdown-end">
+              <div className="dropdown dropdown-end">
 
-              <div
-                tabIndex={0}
-                role="button"
-                aria-label="Admin menu"
-                className="w-10 flex items-center justify-center cursor-pointer"
-              >
-                <FaUser className="text-2xl text-black active:animate-pop" />
+                <div
+                  tabIndex={0}
+                  role="button"
+                  aria-label="Admin menu"
+                  className="w-10 flex items-center justify-center cursor-pointer"
+                >
+                  <FaUser className="text-2xl text-black active:animate-pop" />
+                </div>
+
+                <ul
+                  tabIndex={0}
+                  className="dropdown-content z-[10] menu p-2 shadow bg-base-100 rounded-box w-52"
+                >
+                  <li>
+                    <Link onClick={closeDropdown} href="/admin">
+                      Dashboard
+                    </Link>
+                  </li>
+
+                  <li>
+                    <button onClick={handleLogout}>
+                      Logout
+                    </button>
+                  </li>
+                </ul>
+
               </div>
 
-              <ul
-                tabIndex={0}
-                className="dropdown-content z-[10] menu p-2 shadow bg-base-100 rounded-box w-52"
-              >
-                <li>
-                  <Link onClick={closeDropdown} href="/admin">
-                    Dashboard
-                  </Link>
-                </li>
-
-                <li>
-                  <button onClick={handleLogout}>
-                    Logout
-                  </button>
-                </li>
-              </ul>
-
             </div>
-
           </div>
         </div>
-        </div>
       )}
-    </header>  );
+    </header>);
 }
 export default Header;

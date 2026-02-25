@@ -26,6 +26,7 @@ const LoginPage = () => {
     e.preventDefault();
     const email = e.target.email.value;
     const password = e.target.password.value;
+    const remember = e.target["remember-me"].checked
 
     if (!isValidEmailAddressFormat(email)) {
       toast.error("Format Error: Invalid Email");
@@ -41,6 +42,7 @@ const LoginPage = () => {
       redirect: false,
       email,
       password,
+      remember:remember ? "true" : "false",
     });
 
     if (res?.error) {
@@ -105,8 +107,9 @@ const LoginPage = () => {
                 <div className="flex items-center">
                   <input
                     id="remember-me"
+                    name="remember-me"
                     type="checkbox"
-                    className="h-4 w-4 rounded border-white/10 bg-white/5 text-blue-600 focus:ring-blue-500/20"
+                    className="h-4 w-4 rounded border-gray-800 bg-white/5 text-blue-600 focus:ring-blue-500/20"
                   />
                   <label htmlFor="remember-me" className="ml-3 text-[10px] font-bold uppercase tracking-widest text-slate-400">
                     Keep Active

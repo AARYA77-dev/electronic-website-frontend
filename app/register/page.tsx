@@ -254,6 +254,14 @@ const RegisterPage = () => {
                   />
                 </div>
                 <div className="space-y-1">
+                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-2">Apartment</label>
+                  <input
+                    type="text"
+                    name="apartment"
+                    className="w-full rounded-2xl border-white/10 bg-white/5 py-4 px-6 text-black outline-none focus:border-blue-500 transition-all"
+                  />
+                </div>
+                <div className="space-y-1">
                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-2">Country</label>
                   <input
                     type="text"
