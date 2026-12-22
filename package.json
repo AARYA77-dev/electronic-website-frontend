@@ -20,7 +20,7 @@
     "flowbite-react": "^0.12.17",
     "libphonenumber-js": "^1.12.36",
     "lodash.debounce": "^4.0.8",
-    "mysql2": "^3.16.3",
+    "mysql2": "^3.25.0",
     "nanoid": "^5.1.6",
     "next": "^16.5.3",
     "next-auth": "^4.24.13",
