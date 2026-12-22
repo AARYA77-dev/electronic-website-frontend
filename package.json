@@ -22,7 +22,7 @@
     "lodash.debounce": "^4.0.8",
     "mysql2": "^3.16.3",
     "nanoid": "^5.1.6",
-    "next": "^16.1.6",
+    "next": "^16.5.3",
     "next-auth": "^4.24.13",
     "razorpay": "^2.9.6",
     "react": "^18",
