@@ -3,7 +3,15 @@
 import { revalidateTag } from "next/cache";
 
 export async function deleteWishItem(id: string){
-  await fetch(`https://electronic-website-backend.onrender.com/api/wishlist/${id}`, {
+  // Allow only expected identifier characters to prevent path manipulation.
+  if (!/^[A-Za-z0-9_-]+$/.test(id)) {
+    throw new Error("Invalid wishlist item id");
+  }
+
+  const url = new URL("https://electronic-website-backend.onrender.com/api/wishlist/");
+  url.pathname += encodeURIComponent(id);
+
+  await fetch(url.toString(), {
     method: "DELETE",
   });
 }
