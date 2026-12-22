@@ -33,7 +33,8 @@ export const POST = async (request: any) => {
     });
     return new NextResponse("user is registered", { status: 200 });
   } catch (err: any) {
-    return new NextResponse(err, {
+    console.error("User registration failed:", err);
+    return new NextResponse("Internal server error", {
       status: 500,
     });
   }
