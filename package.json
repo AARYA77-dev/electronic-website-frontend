@@ -57,13 +57,8 @@
     "flatted": "^3.4.2",
     "deepmerge-ts@^7.1.5": "^8.0.3",
     "@next/eslint-plugin-next": {
-      "glob": "10.5.0"
-    },
-    "glob": {
-      "minimatch": "^11.0.1"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "^9.0.7"
     },
     "@tailwindcss/typography": {
       "postcss-selector-parser": "^6.1.5"
