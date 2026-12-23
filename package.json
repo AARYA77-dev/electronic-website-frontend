@@ -47,7 +47,7 @@
     "autoprefixer": "^10.0.1",
     "daisyui": "^4.7.2",
     "eslint": "^8",
-    "eslint-config-next": "16.5.3",
+    "eslint-config-next": "14.1.0",
     "postcss": "^8",
     "prisma": "^5.10.2",
     "tailwindcss": "^3.3.0",
@@ -60,7 +60,10 @@
       "glob": "10.5.0"
     },
     "glob": {
-       "minimatch": "^11.0.1"
+      "minimatch": "^11.0.1"
+    },
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.5"
     }
   }
 }
